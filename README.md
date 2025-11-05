@@ -1,6 +1,6 @@
 # 📈 Smart Stock Price Predictor
 
-A sleek, dark-themed **Machine Learning web app** built with **Streamlit**, that predicts stock closing prices using real market data and a **Random Forest Regressor** model.
+A  **Machine Learning web app** built with **Streamlit**, that predicts stock closing prices using real market data and a **Random Forest Regressor** model.
 
 ---
 
