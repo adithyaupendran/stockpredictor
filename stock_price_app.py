@@ -8,12 +8,12 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_squared_error, r2_score
 
 # ===============================
-# 🎨 Streamlit Page Setup
+# Streamlit Page Setup
 # ===============================
 st.set_page_config(page_title="Stock Price Predictor", layout="wide")
 
 # ===============================
-# 💅 Custom CSS (Dark Theme)
+ #Custom CSS (Dark Theme)
 # ===============================
 st.markdown("""
     <style>
@@ -66,9 +66,9 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ===============================
-# 🧭 Sidebar Section
+# Sidebar Section
 # ===============================
-st.sidebar.header("⚙️ Settings")
+st.sidebar.header(" Settings")
 
 ticker = st.sidebar.selectbox(
     "Select Stock Symbol",
@@ -76,30 +76,30 @@ ticker = st.sidebar.selectbox(
     index=0
 )
 
-start_date = st.sidebar.date_input("📅 Start Date", pd.to_datetime("2020-01-01"))
-end_date = st.sidebar.date_input("📅 End Date", pd.to_datetime("2024-01-01"))
+start_date = st.sidebar.date_input("Start Date", pd.to_datetime("2020-01-01"))
+end_date = st.sidebar.date_input(" End Date", pd.to_datetime("2024-01-01"))
 
 
 
 # ===============================
-# 🧠 Main Title Section
+#  Main Title Section
 # ===============================
 st.markdown("""
     <div style="background-color:#1c1f26;padding:10px;border-radius:10px;margin-bottom:10px;">
-        <h1>📈 Smart Stock Price Predictor</h1>
+        <h1> Smart Stock Price Predictor</h1>
         <p style="text-align:center;color:#b0b0b0;">Powered by Machine Learning — Predict closing prices using real stock data</p>
     </div>
 """, unsafe_allow_html=True)
 
 # ===============================
-# 🚀 Fetch Data + Predict
+#  Fetch Data + Predict
 # ===============================
-if st.sidebar.button("🚀 Predict Stock Price"):
+if st.sidebar.button(" Predict Stock Price"):
     with st.spinner("Fetching data and training model..."):
         data = yf.download(ticker, start=start_date, end=end_date)
 
     if data.empty:
-        st.error("❌ No data found. Please check the stock symbol or date range.")
+        st.error(" No data found. Please check the stock symbol or date range.")
     else:
         # Feature Engineering
         data["MA10"] = data["Close"].rolling(window=10).mean()
@@ -124,7 +124,7 @@ if st.sidebar.button("🚀 Predict Stock Price"):
         mse = mean_squared_error(y_test, y_pred)
         r2 = r2_score(y_test, y_pred)
 
-        st.markdown("### 📊 Model Performance Metrics")
+        st.markdown("###  Model Performance Metrics")
         col1, col2 = st.columns(2)
         with col1:
             st.metric("Mean Squared Error", f"{mse:.2f}")
@@ -132,7 +132,7 @@ if st.sidebar.button("🚀 Predict Stock Price"):
             st.metric("R² Score", f"{r2:.2f}")
 
         # Plot
-        st.markdown("### 📈 Actual vs Predicted Prices")
+        st.markdown("###  Actual vs Predicted Prices")
         fig, ax = plt.subplots(figsize=(10,5))
         ax.plot(data.index[-len(y_test):], y_test, label="Actual Price", linewidth=2)
         ax.plot(data.index[-len(y_test):], y_pred, label="Predicted Price", linestyle="dashed")
@@ -144,10 +144,10 @@ if st.sidebar.button("🚀 Predict Stock Price"):
 
         # Next Day Prediction
         next_price = model.predict(X.tail(1))[0]
-        st.success(f"📊 Predicted Next Closing Price for **{ticker}**: **${next_price:.2f}**")
+        st.success(f" Predicted Next Closing Price for **{ticker}**: **${next_price:.2f}**")
 
         # Data Table
-        with st.expander("📋 View Processed Data"):
+        with st.expander(" View Processed Data"):
             st.dataframe(data.tail(10))
 else:
-    st.info("👈 Select a stock and click **Predict Stock Price** to get started.")
+    st.info(" Select a stock and click **Predict Stock Price** to get started.")
